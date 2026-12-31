@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 500" width="1060" height="500" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <style>
+    .bg { fill: #0d1117; }
+    .panel { fill: #161b22; stroke: #30363d; stroke-width: 1.5; rx: 12; }
+    .box { fill: #161b22; stroke: #484f58; stroke-width: 1.5; rx: 10; }
+    .box-accent { fill: #122136; stroke: #58a6ff; stroke-width: 2; rx: 10; }
+    .box-ok { fill: #112419; stroke: #3fb950; stroke-width: 2; rx: 10; }
+    .box-note { fill: #2b2111; stroke: #d29922; stroke-width: 1.5; rx: 10; }
+    .title { fill: #e6edf3; font-size: 20px; font-weight: 700; }
+    .sub { fill: #8b949e; font-size: 13px; }
+    .label { fill: #e6edf3; font-size: 14px; font-weight: 600; }
+    .small { fill: #c9d1d9; font-size: 12px; }
+    .badge-ok { fill: #56d364; font-size: 12px; font-weight: 700; }
+    .badge-accent { fill: #79c0ff; font-size: 12px; font-weight: 700; }
+    .badge-warn { fill: #e3b341; font-size: 12px; font-weight: 700; }
+    .edge { fill: none; stroke: #8b949e; stroke-width: 2; marker-end: url(#arrow); }
+    .edge-ok { fill: none; stroke: #3fb950; stroke-width: 2; marker-end: url(#arrow-ok); }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#8b949e"/>
+    </marker>
+    <marker id="arrow-ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#3fb950"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" width="1060" height="500"/>
+  <text x="40" y="42" class="title">wx-tablet-mode — 两台安卓手机同时登录同一个微信，互不踢下线</text>
+  <text x="40" y="64" class="sub">单 APK 自包含开源模块（GPL-3.0）· 内置 PadLoginHook + PadDisguise · 无需闭源第三方 Hook</text>
+
+  <!-- Primary Phone -->
+  <rect x="40" y="128" width="220" height="220" class="box"/>
+  <text x="150" y="160" text-anchor="middle" class="label">主力手机</text>
+  <text x="150" y="180" text-anchor="middle" class="badge-accent">角色：主设备（手机）</text>
+  <rect x="60" y="200" width="180" height="58" class="panel"/>
+  <text x="150" y="224" text-anchor="middle" class="small" font-weight="600">官方微信正常登录</text>
+  <text x="150" y="242" text-anchor="middle" class="small">任意机型 · 无需 Root</text>
+  <text x="150" y="284" text-anchor="middle" class="small">扫码授权副设备</text>
+  <text x="150" y="304" text-anchor="middle" class="small">可随时踢掉副设备</text>
+  <text x="150" y="324" text-anchor="middle" class="small">主力机始终稳定在线</text>
+
+  <!-- Secondary Phone -->
+  <rect x="330" y="102" width="360" height="272" class="box-accent"/>
+  <text x="510" y="132" text-anchor="middle" class="label">备用安卓手机（已 Root）</text>
+  <text x="510" y="152" text-anchor="middle" class="badge-ok">伪装为：平板 · com.wx.pad</text>
+
+  <rect x="352" y="170" width="316" height="54" class="box-ok"/>
+  <text x="510" y="192" text-anchor="middle" class="small" font-weight="600">PadDisguise（外观与断点伪装）</text>
+  <text x="510" y="210" text-anchor="middle" class="small">smallestScreenWidthDp &gt;= 600 + 强制竖屏锁定</text>
+
+  <rect x="352" y="236" width="316" height="54" class="box-ok"/>
+  <text x="510" y="258" text-anchor="middle" class="small" font-weight="600">PadLoginHook（内置第一方 GPL-3.0）</text>
+  <text x="510" y="276" text-anchor="middle" class="small">DexKit 动态匹配：inTabletEnv + checkloginaspad</text>
+
+  <rect x="352" y="302" width="316" height="54" class="box"/>
+  <text x="510" y="324" text-anchor="middle" class="small" font-weight="600">未修改官方微信 + Xposed 框架</text>
+  <text x="510" y="342" text-anchor="middle" class="small">Vector（API-102）· 启动即出「平板登录」扫码页</text>
+
+  <!-- WeChat Server -->
+  <rect x="760" y="128" width="260" height="220" class="box-ok"/>
+  <text x="890" y="160" text-anchor="middle" class="label">微信服务端视角</text>
+  <text x="890" y="180" text-anchor="middle" class="badge-ok">手机 + 平板（合规组合）</text>
+  <rect x="782" y="200" width="216" height="62" class="box"/>
+  <text x="890" y="224" text-anchor="middle" class="small" font-weight="600">两台手机同时在线</text>
+  <text x="890" y="244" text-anchor="middle" class="small">互不顶号，互不踢下线</text>
+  <rect x="782" y="276" width="216" height="52" class="box-note"/>
+  <text x="890" y="298" text-anchor="middle" class="badge-warn">诚实边界</text>
+  <text x="890" y="316" text-anchor="middle" class="small">副设备功能以微信官方平板策略为准</text>
+
+  <!-- Bottom Governance Bar -->
+  <rect x="40" y="400" width="980" height="72" class="panel"/>
+  <text x="64" y="428" class="label">环境治理脚本（scripts/）</text>
+  <text x="64" y="452" class="small">preflight_check.sh（Root / 底包哈希）· quarantine_tinker.sh（隔离静默内测）· reset_wechat_auth.sh（解除认证死锁）· verify_post_boot.sh</text>
+
+  <!-- Arrows -->
+  <path d="M 260 238 L 326 238" class="edge"/>
+  <text x="293" y="228" text-anchor="middle" class="small">扫码授权</text>
+  <path d="M 690 238 L 756 238" class="edge-ok"/>
+  <text x="723" y="228" text-anchor="middle" class="small">平板资格</text>
+  <path d="M 510 400 L 510 378" class="edge"/>
+</svg>
